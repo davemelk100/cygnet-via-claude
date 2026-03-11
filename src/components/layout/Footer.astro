@@ -1,0 +1,97 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy-950 text-navy-200" role="contentinfo">
+  <!-- Main Footer -->
+  <div class="container-site py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-flex items-center gap-3 mb-5 group">
+          <div class="w-9 h-9 bg-gold-500 rounded-lg flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path d="M11 3C7.13 3 4 6.13 4 10c0 2.38 1.19 4.47 3 5.74V17h8v-1.26C16.81 14.47 18 12.38 18 10c0-3.87-3.13-7-7-7z" fill="white"/>
+              <rect x="8" y="17" width="6" height="2" rx="1" fill="white" opacity="0.8"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-white text-base leading-tight">Cygnet Institute</div>
+            <div class="text-xs text-navy-400 leading-tight">of Personal Financial Literacy</div>
+          </div>
+        </a>
+
+        <p class="text-sm text-navy-300 leading-relaxed max-w-sm mb-6">
+          A 501(c)(3) nonprofit providing financial literacy training, financial advisor training,
+          and veteran career transition support through the LQFM approach.
+        </p>
+
+        <div class="flex items-center gap-2 mb-2">
+          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <a href="mailto:info@cygnetinstitute.org" class="text-sm text-navy-300 hover:text-gold-400 transition-colors">info@cygnetinstitute.org</a>
+        </div>
+
+        <p class="text-xs text-navy-500 mt-4">
+          EIN: 00-0000000 &nbsp;·&nbsp; 501(c)(3) Nonprofit
+        </p>
+      </div>
+
+      <!-- Programs -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-gold-400 mb-4">Programs</h3>
+        <ul class="space-y-2.5" role="list">
+          {[
+            { label: 'Veterans Training',   href: '/veterans-training'   },
+            { label: 'Three Pillars LQFM',  href: '/three-pillars-lqfm' },
+            { label: 'LQFM Process',        href: '/lqfm-process'       },
+            { label: 'LQFA Pathway',        href: '/lqfa-pathway'       },
+            { label: 'Workshops',           href: '/workshops'          },
+          ].map(link => (
+            <li>
+              <a href={link.href} class="text-sm text-navy-300 hover:text-white transition-colors">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Organization -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-gold-400 mb-4">Organization</h3>
+        <ul class="space-y-2.5" role="list">
+          {[
+            { label: 'About Us',      href: '/about'        },
+            { label: 'Who We Serve',  href: '/who-we-serve' },
+            { label: 'Resources',     href: '/resources'    },
+            { label: 'FAQ',           href: '/faq'          },
+            { label: 'Contact',       href: '/contact'      },
+            { label: 'Donate',        href: '/donate'       },
+          ].map(link => (
+            <li>
+              <a href={link.href} class="text-sm text-navy-300 hover:text-white transition-colors">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-navy-800">
+    <div class="container-site py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-navy-500">
+        © {year} Cygnet Institute of Personal Financial Literacy. All rights reserved.
+      </p>
+      <nav class="flex items-center gap-5" aria-label="Legal navigation">
+        {[
+          { label: 'Privacy',      href: '/privacy'      },
+          { label: 'Terms',        href: '/terms'        },
+          { label: 'Accessibility',href: '/accessibility'},
+          { label: 'Cookies',      href: '/cookies'      },
+        ].map(link => (
+          <a href={link.href} class="text-xs text-navy-500 hover:text-navy-300 transition-colors">{link.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

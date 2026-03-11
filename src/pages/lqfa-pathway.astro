@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+const schema = breadcrumbSchema([
+  { name: 'Home', url: 'https://cygnetinstitute.org/' },
+  { name: 'LQFA Pathway', url: 'https://cygnetinstitute.org/lqfa-pathway' },
+]);
+---
+
+<BaseLayout
+  title="LQFA Training Pathway"
+  description="Explore the LQFA (Lifestyle Quality Financial Advisor) training pathway at Cygnet Institute — structured financial advisor training for veterans built on the LQFM approach."
+  schema={schema}
+>
+
+  <section class="bg-navy-950 py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-texture opacity-20" aria-hidden="true"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <nav class="text-xs text-navy-400 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-gold-400 transition-colors">Home</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-navy-300">LQFA Pathway</span>
+      </nav>
+      <span class="section-label text-gold-400">Training Pathway</span>
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 max-w-4xl text-balance">
+        The Path to LQFM and LQFA Training
+      </h1>
+      <p class="text-lg text-navy-200 leading-relaxed max-w-2xl mb-10">
+        The LQFA pathway is a structured training curriculum that prepares candidates — with a focus on veterans —
+        to deliver financial planning using the LQFM approach in a fee-based, fiduciary capacity.
+      </p>
+      <a href="/veterans-training#apply" class="btn-primary text-base px-8 py-4">
+        Apply to Begin Training
+      </a>
+    </div>
+  </section>
+
+  <!-- Curriculum Overview -->
+  <section class="section-padding bg-white" aria-labelledby="curriculum-heading">
+    <div class="container-site">
+      <div class="text-center mb-14">
+        <span class="section-label">Training Curriculum</span>
+        <h2 id="curriculum-heading" class="section-heading mb-4">What you'll learn</h2>
+        <p class="section-subheading mx-auto">
+          The LQFA training pathway covers the full spectrum of knowledge and skills needed to deliver
+          LQFM-based financial planning with integrity and confidence.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {[
+          { title: 'LQFM Framework',         desc: 'Deep understanding of the three pillars: integrated approach, cash flow thread, and transparent plan.' },
+          { title: 'Cash Flow Modeling',      desc: 'Building and interpreting cash flow models across life stages — accumulation, transition, and distribution.' },
+          { title: 'Fiduciary Standards',     desc: 'Legal, ethical, and practical dimensions of operating as a fee-based fiduciary financial advisor.' },
+          { title: 'Retirement Planning',     desc: 'Social Security, qualified plans, distribution strategies, and sustainable retirement income planning.' },
+          { title: 'Investment Coordination', desc: 'Integrating investment management decisions with the full financial plan — not as a standalone service.' },
+          { title: 'Client Communication',    desc: 'How to present the Retirement Cash Flow Report and explain complex financial concepts clearly.' },
+          { title: 'Insurance Planning',      desc: 'Evaluating risk management needs as part of an integrated financial plan.' },
+          { title: 'Tax Strategy',            desc: 'Tax-efficient planning integrated with retirement, investment, and estate decisions.' },
+          { title: 'Workshop Facilitation',   desc: 'Training to deliver community financial literacy workshops on behalf of Cygnet Institute.' },
+        ].map(item => (
+          <div class="card-hover p-6">
+            <div class="w-8 h-8 rounded-lg bg-gold-100 flex items-center justify-center mb-4">
+              <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-navy-900 text-base mb-2">{item.title}</h3>
+            <p class="text-sm text-navy-600 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- After Training -->
+  <section class="section-padding bg-navy-50" aria-labelledby="after-heading">
+    <div class="container-site">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <span class="section-label">After Training</span>
+          <h2 id="after-heading" class="section-heading mb-6">Workshop leadership and advisory guidance opportunities</h2>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            LQFA graduates have the opportunity to give back through Cygnet Institute's nonprofit mission.
+            Trained advisors can lead community financial literacy workshops and support underserved populations
+            with access to sound financial guidance.
+          </p>
+          <p class="text-navy-700 leading-relaxed mb-8">
+            This community engagement component reinforces the LQFM competencies, builds experience,
+            and fulfills the nonprofit mission that makes Cygnet Institute's training meaningful.
+          </p>
+          <a href="/workshops" class="btn-secondary">Learn About Workshops</a>
+        </div>
+        <div class="bg-white border border-navy-200 rounded-2xl p-8">
+          <div class="font-display text-xl font-semibold text-navy-900 mb-5">LQFA Pathway Summary</div>
+          <div class="space-y-3">
+            {[
+              { phase: 'Foundation',          desc: 'LQFM framework, fiduciary standards, cash flow methodology' },
+              { phase: 'Planning Skills',     desc: 'Retirement, investment, insurance, tax, estate planning integration' },
+              { phase: 'Advisory Practice',   desc: 'Client communication, plan delivery, Retirement Cash Flow Report' },
+              { phase: 'Community Service',   desc: 'Financial literacy workshop facilitation and community engagement' },
+              { phase: 'Career Launch',       desc: 'Begin practice as a fee-based, fiduciary financial advisor' },
+            ].map((item, idx) => (
+              <div class="flex items-start gap-4 p-3 rounded-lg hover:bg-navy-50 transition-colors">
+                <div class="w-7 h-7 rounded-full bg-navy-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  {idx + 1}
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-navy-900">{item.phase}</div>
+                  <div class="text-xs text-navy-500">{item.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enrollment CTA -->
+  <section class="section-padding bg-gold-500">
+    <div class="container-site text-center">
+      <h2 class="font-display text-3xl font-bold text-navy-950 mb-4">Ready to begin the LQFA pathway?</h2>
+      <p class="text-navy-800 max-w-xl mx-auto mb-8">
+        Apply for the veterans training program and take the first step toward your career as a fee-based,
+        fiduciary financial advisor.
+      </p>
+      <a href="/veterans-training#apply" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-navy-900 text-white font-semibold rounded-md hover:bg-navy-800 transition-colors">
+        Apply for Training
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

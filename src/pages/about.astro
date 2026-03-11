@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+const schema = breadcrumbSchema([
+  { name: 'Home', url: 'https://cygnetinstitute.org/' },
+  { name: 'About', url: 'https://cygnetinstitute.org/about' },
+]);
+---
+
+<BaseLayout
+  title="About Cygnet Institute"
+  description="Learn about Cygnet Institute of Personal Financial Literacy — a 501(c)(3) nonprofit providing veteran financial advisor training, financial literacy education, and the LQFM approach."
+  schema={schema}
+>
+
+  <section class="bg-navy-950 py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <span class="section-label text-gold-400">Our Story</span>
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 max-w-3xl text-balance">
+        About Cygnet Institute
+      </h1>
+      <p class="text-lg text-navy-200 leading-relaxed max-w-2xl">
+        A nonprofit organization dedicated to making financial literacy and fiduciary financial advisor
+        training accessible — with a primary focus on military veterans in career transition.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section-padding bg-white" aria-labelledby="mission-heading">
+    <div class="container-site">
+      <div class="grid lg:grid-cols-2 gap-14">
+        <div>
+          <span class="section-label">Mission</span>
+          <h2 id="mission-heading" class="section-heading mb-6">Our mission</h2>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            Cygnet Institute of Personal Financial Literacy is a 501(c)(3) nonprofit organization
+            committed to expanding access to high-quality financial education — and to building a
+            new generation of fiduciary financial advisors who serve clients with integrity.
+          </p>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            We believe military veterans possess exceptional qualities for financial advisory careers.
+            Our training programs provide the structured pathway to translate those qualities into
+            meaningful civilian careers built on the LQFM approach.
+          </p>
+          <p class="text-navy-700 leading-relaxed">
+            Through community workshops, nonprofit programs, and the LQFA training pathway,
+            we work to make financial literacy a force for lasting improvement in individual,
+            family, and community financial outcomes.
+          </p>
+        </div>
+        <div class="space-y-5">
+          {[
+            { label: 'Financial Literacy',      desc: 'Free and accessible financial education for individuals and communities.' },
+            { label: 'Veteran Transition',       desc: 'A structured pathway from military service to civilian financial advisory careers.' },
+            { label: 'Fiduciary Standards',      desc: 'Training grounded in fee-based, non-commission, client-first advisory principles.' },
+            { label: 'Nonprofit Transparency',   desc: 'Annual Form 990 filings, public program reporting, and complete donor transparency.' },
+          ].map(item => (
+            <div class="bg-navy-50 border border-navy-200 rounded-xl p-6">
+              <div class="font-semibold text-navy-900 mb-2 text-sm">{item.label}</div>
+              <div class="text-sm text-navy-600 leading-relaxed">{item.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nonprofit status -->
+  <section class="section-padding bg-navy-900" aria-labelledby="nonprofit-heading">
+    <div class="container-site text-center">
+      <span class="section-label text-gold-400">Legal Status</span>
+      <h2 id="nonprofit-heading" class="section-heading text-white mb-6">501(c)(3) Educational Nonprofit</h2>
+      <p class="text-navy-200 max-w-2xl mx-auto mb-10">
+        Cygnet Institute is recognized by the IRS as a tax-exempt 501(c)(3) nonprofit organization.
+        Donations are tax-deductible to the extent permitted by law.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/donate" class="btn-primary px-8 py-4">Support Our Mission</a>
+        <a href="/contact" class="btn-outline-white px-8 py-4">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

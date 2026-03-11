@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const faqs = [
+  { question: 'Why are veterans well-suited for financial advisory careers?', answer: 'Veterans develop mission focus, integrity, discipline, and leadership — all essential for serving clients as a fiduciary financial advisor. The non-commission LQFA model aligns with the service-first values most veterans carry.' },
+  { question: 'What is the LQFA training pathway?', answer: 'LQFA (Lifestyle Quality Financial Advisor) is Cygnet Institute\'s structured training pathway that prepares veterans to deliver financial planning using the LQFM approach in a fee-based, fiduciary capacity.' },
+  { question: 'Is this a military branch program?', answer: 'No. Cygnet Institute is an independent nonprofit organization. We serve all veterans and military transition candidates regardless of branch, rank, or years of service.' },
+  { question: 'What is the fee-based fiduciary model?', answer: 'In a fee-based fiduciary model, advisors charge clients directly for their advice rather than earning commissions from product sales. This eliminates conflicts of interest and ensures advice is always in the client\'s best interest.' },
+];
+
+const schema = [
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: 'https://cygnetinstitute.org/' },
+    { name: 'Veterans Training', url: 'https://cygnetinstitute.org/veterans-training' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Financial Advisor Training for Veterans"
+  description="Cygnet Institute offers financial advisor training for veterans transitioning to civilian careers. Learn the LQFM approach and launch a fee-based, fiduciary advisory practice."
+  schema={schema}
+>
+
+  <!-- Page Hero -->
+  <section class="bg-navy-950 relative overflow-hidden py-20 md:py-28" aria-label="Veterans training introduction">
+    <div class="absolute inset-0 bg-texture opacity-20" aria-hidden="true"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <nav class="text-xs text-navy-400 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-gold-400 transition-colors">Home</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-navy-300">Veterans Training</span>
+      </nav>
+      <span class="section-label text-gold-400">For Veterans</span>
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 max-w-4xl text-balance">
+        Training for veterans transitioning to civilian financial advisory careers
+      </h1>
+      <p class="text-lg text-navy-200 leading-relaxed max-w-2xl mb-10">
+        Your military career built skills that make exceptional financial advisors. Cygnet Institute
+        provides the training pathway to apply them in a purpose-driven, fee-based practice.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#apply" class="btn-primary text-base px-8 py-4 justify-center sm:justify-start">Apply for Training</a>
+        <a href="/lqfa-pathway" class="btn-outline-white text-base px-8 py-4 justify-center sm:justify-start">View Training Pathway</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Veterans Section -->
+  <section class="section-padding bg-white" aria-labelledby="why-veterans-heading">
+    <div class="container-site">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <span class="section-label">Why Veterans Succeed</span>
+          <h2 id="why-veterans-heading" class="section-heading mb-6">
+            Military experience is exceptional preparation for financial advisory work
+          </h2>
+          <div class="space-y-4">
+            {[
+              { skill: 'Mission Focus',   desc: 'Every financial plan is a mission with defined goals, timelines, and accountabilities.' },
+              { skill: 'Integrity',       desc: 'The fiduciary standard demands placing client interests first — a value veterans already live.' },
+              { skill: 'Adaptability',    desc: 'Financial plans evolve as life changes. Veterans adapt under pressure without losing the mission.' },
+              { skill: 'Leadership',      desc: 'Helping clients navigate complex financial decisions requires confident, trusted guidance.' },
+              { skill: 'Communication',   desc: 'Clear, direct communication builds client trust and ensures plans are understood and followed.' },
+            ].map(item => (
+              <div class="flex items-start gap-4">
+                <div class="w-7 h-7 rounded-full bg-gold-100 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-navy-900 text-sm">{item.skill}</div>
+                  <div class="text-sm text-navy-600 leading-relaxed">{item.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Fiduciary explainer -->
+        <div class="bg-navy-50 border border-navy-200 rounded-2xl p-8 md:p-10">
+          <div class="font-display text-2xl font-bold text-navy-900 mb-3">The LQFA Difference</div>
+          <p class="text-navy-700 leading-relaxed mb-6">
+            Most financial advisors operate under a commission model — earning fees when clients
+            purchase financial products. This creates inherent conflicts of interest.
+          </p>
+          <p class="text-navy-700 leading-relaxed mb-6">
+            LQFA-trained advisors operate under a <strong>fee-based, fiduciary model</strong>:
+            clients pay directly for advice. The advisor's financial interests are aligned with the client's.
+          </p>
+          <div class="bg-gold-50 border border-gold-200 rounded-xl p-5">
+            <div class="text-xs font-semibold uppercase tracking-widest text-gold-600 mb-2">The LQFM Approach</div>
+            <p class="text-sm text-navy-700 leading-relaxed">
+              Financial planning built around cash flow, coordinated across every financial domain,
+              with complete transparency in every recommendation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Outcomes -->
+  <section class="section-padding bg-navy-900" aria-labelledby="outcomes-heading">
+    <div class="container-site text-center">
+      <span class="section-label text-gold-400">Career Outcomes</span>
+      <h2 id="outcomes-heading" class="section-heading text-white mb-12">
+        Where the LQFA pathway leads
+      </h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {[
+          { title: 'Independent Practice',   desc: 'Build and operate your own fee-based financial advisory practice.' },
+          { title: 'Workshop Leadership',    desc: 'Deliver community financial literacy workshops on behalf of Cygnet Institute.' },
+          { title: 'Nonprofit Advisory',     desc: 'Support nonprofit organizations and underserved communities with financial planning.' },
+          { title: 'Ongoing Education',      desc: 'Continue learning with advanced LQFM training and curriculum updates.' },
+        ].map(item => (
+          <div class="bg-navy-800/60 border border-navy-700 rounded-xl p-6 text-left">
+            <div class="font-display font-semibold text-white text-lg mb-2">{item.title}</div>
+            <div class="text-sm text-navy-300 leading-relaxed">{item.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply Section -->
+  <section id="apply" class="section-padding bg-white" aria-labelledby="apply-heading">
+    <div class="container-narrow text-center">
+      <span class="section-label">Begin Your Transition</span>
+      <h2 id="apply-heading" class="section-heading mb-4">Apply for Veterans Training</h2>
+      <p class="section-subheading mx-auto mb-12">
+        Complete the form below to begin the training application process. We'll follow up within 3 business days.
+      </p>
+      <div class="card p-8 md:p-10 text-left">
+        <form id="training-form" novalidate aria-label="Training application form">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="label">Full Name *</label>
+              <input id="name" name="name" type="text" class="input" placeholder="Your full name" required autocomplete="name" />
+            </div>
+            <div>
+              <label for="email" class="label">Email Address *</label>
+              <input id="email" name="email" type="email" class="input" placeholder="your@email.com" required autocomplete="email" />
+            </div>
+            <div>
+              <label for="phone" class="label">Phone Number</label>
+              <input id="phone" name="phone" type="tel" class="input" placeholder="(555) 000-0000" autocomplete="tel" />
+            </div>
+            <div>
+              <label for="location" class="label">City / State</label>
+              <input id="location" name="location" type="text" class="input" placeholder="City, ST" />
+            </div>
+            <div>
+              <label for="branch" class="label">Military Branch</label>
+              <select id="branch" name="branch" class="input">
+                <option value="">Select branch</option>
+                {['Army','Navy','Marine Corps','Air Force','Space Force','Coast Guard','National Guard'].map(b => (
+                  <option value={b}>{b}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label for="stage" class="label">Transition Stage</label>
+              <select id="stage" name="stage" class="input">
+                <option value="">Select stage</option>
+                <option value="active">Still on active duty</option>
+                <option value="separating">Separating within 12 months</option>
+                <option value="separated">Recently separated</option>
+                <option value="veteran">Veteran (2+ years civilian)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="notes" class="label">Anything you'd like us to know?</label>
+              <textarea id="notes" name="notes" class="input min-h-[100px] resize-y" placeholder="Optional notes..."></textarea>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-col sm:flex-row items-start gap-4">
+            <button type="submit" class="btn-primary px-8 py-3.5">
+              Submit Application
+            </button>
+            <p class="text-xs text-navy-500 max-w-xs">
+              By submitting, you agree to be contacted by Cygnet Institute regarding your application.
+            </p>
+          </div>
+          <div id="form-message" role="status" aria-live="polite" class="hidden mt-4 p-4 rounded-lg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding bg-navy-50" aria-labelledby="faq-vt-heading">
+    <div class="container-site">
+      <h2 id="faq-vt-heading" class="section-heading text-center mb-10">Common Questions</h2>
+      <div class="max-w-2xl mx-auto space-y-3" itemscope itemtype="https://schema.org/FAQPage">
+        {faqs.map(faq => (
+          <details class="group border border-navy-200 rounded-xl overflow-hidden" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-medium text-navy-900 text-sm hover:bg-white transition-colors list-none" itemprop="name">
+              {faq.question}
+              <svg class="w-4 h-4 shrink-0 text-navy-400 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <div class="px-6 pb-5 text-sm text-navy-600 leading-relaxed border-t border-navy-100" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div class="pt-3" itemprop="text">{faq.answer}</div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('training-form') as HTMLFormElement;
+  const msg  = document.getElementById('form-message')!;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch('/api/forms/training', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        form.reset();
+        msg.className = 'mt-4 p-4 rounded-lg bg-sage-50 text-sage-800 border border-sage-200 text-sm';
+        msg.textContent = '✓ Application submitted. We'll be in touch within 3 business days.';
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      msg.className = 'mt-4 p-4 rounded-lg bg-red-50 text-red-800 border border-red-200 text-sm';
+      msg.textContent = 'Something went wrong. Please try again or email info@cygnetinstitute.org.';
+    }
+
+    msg.classList.remove('hidden');
+    btn.disabled = false;
+    btn.textContent = 'Submit Application';
+  });
+</script>

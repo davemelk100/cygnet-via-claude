@@ -1,0 +1,61 @@
+---
+// TestimonialsSection.astro
+// In production, fetch from Supabase: SELECT * FROM testimonials WHERE published = true ORDER BY order ASC
+const testimonials = [
+  {
+    name: 'James T.',
+    role: 'Army Veteran, LQFA Graduate',
+    quote: 'The training gave me a clear structure for building a financial advisory practice that aligns with my values as a veteran — no commissions, no conflicts, just genuine service to clients.',
+  },
+  {
+    name: 'Maria S.',
+    role: 'Navy Veteran, Workshop Leader',
+    quote: 'Learning the LQFM approach changed how I think about financial planning. The cash flow focus makes complex planning genuinely understandable for every client.',
+  },
+  {
+    name: 'David C.',
+    role: 'Marine Corps Veteran',
+    quote: 'The transition from military service to a civilian financial advisory career seemed daunting. Cygnet Institute gave me the roadmap, the training, and the confidence to make it happen.',
+  },
+];
+---
+
+<section class="section-padding bg-navy-50" aria-labelledby="testimonials-heading">
+  <div class="container-site">
+
+    <div class="text-center mb-14">
+      <span class="section-label">Stories</span>
+      <h2 id="testimonials-heading" class="section-heading mb-4">
+        From veterans in training
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6" data-reveal>
+      {testimonials.map((t, idx) => (
+        <blockquote
+          class="card p-8 opacity-0 animate-fade-in-up"
+          style={`animation-delay: ${idx * 120}ms; animation-fill-mode: forwards;`}
+          cite="#"
+        >
+          <!-- Quote mark -->
+          <div class="font-display text-6xl text-gold-300 leading-none mb-4 select-none" aria-hidden="true">"</div>
+          <p class="text-navy-700 leading-relaxed text-sm mb-6 italic">{t.quote}</p>
+          <footer class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-navy-200 flex items-center justify-center text-navy-600 font-bold text-sm" aria-hidden="true">
+              {t.name.charAt(0)}
+            </div>
+            <div>
+              <div class="font-semibold text-navy-900 text-sm">{t.name}</div>
+              <div class="text-xs text-navy-500">{t.role}</div>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="/testimonials" class="btn-secondary">Read More Stories</a>
+    </div>
+
+  </div>
+</section>

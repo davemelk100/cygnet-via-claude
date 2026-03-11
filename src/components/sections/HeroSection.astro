@@ -1,0 +1,97 @@
+---
+// HeroSection.astro — Full-width hero for homepage
+---
+
+<section
+  class="relative min-h-[92vh] flex items-center overflow-hidden bg-navy-950"
+  aria-label="Hero section"
+>
+  <!-- Background pattern -->
+  <div class="absolute inset-0 bg-texture opacity-30" aria-hidden="true"></div>
+
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900/95 to-navy-800/80" aria-hidden="true"></div>
+
+  <!-- Gold accent line -->
+  <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+
+  <!-- Decorative circle -->
+  <div class="absolute -right-32 -bottom-32 w-[600px] h-[600px] rounded-full bg-gold-500/5 border border-gold-500/10" aria-hidden="true"></div>
+  <div class="absolute -right-16 -bottom-16 w-[400px] h-[400px] rounded-full bg-gold-500/5 border border-gold-500/10" aria-hidden="true"></div>
+
+  <div class="container-site relative z-10 py-24">
+    <div class="max-w-3xl">
+
+      <!-- Label -->
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 bg-gold-500/10 border border-gold-500/30 rounded-full mb-8 opacity-0 animate-fade-in-up"
+        style="animation-delay: 0ms; animation-fill-mode: forwards;"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-gold-300">501(c)(3) Nonprofit · Veteran-Focused Training</span>
+      </div>
+
+      <!-- H1 -->
+      <h1
+        class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-6 opacity-0 animate-fade-in-up text-balance"
+        style="animation-delay: 150ms; animation-fill-mode: forwards;"
+      >
+        Transition your military experience into a civilian career with purpose
+      </h1>
+
+      <!-- Subheading -->
+      <p
+        class="text-lg md:text-xl text-navy-200 leading-relaxed max-w-2xl mb-10 opacity-0 animate-fade-in-up"
+        style="animation-delay: 300ms; animation-fill-mode: forwards;"
+      >
+        Cygnet Institute provides financial advisor training for veterans — built on the LQFM approach:
+        a fiduciary, fee-based, cash-flow-centered model for serving clients with integrity.
+      </p>
+
+      <!-- CTAs -->
+      <div
+        class="flex flex-col sm:flex-row gap-4 opacity-0 animate-fade-in-up"
+        style="animation-delay: 450ms; animation-fill-mode: forwards;"
+      >
+        <a href="/veterans-training#apply" class="btn-primary text-base px-8 py-4 justify-center sm:justify-start">
+          Apply for Training
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a href="/three-pillars-lqfm" class="btn-outline-white text-base px-8 py-4 justify-center sm:justify-start">
+          Learn the LQFM Approach
+        </a>
+        <a href="/donate" class="btn-donate text-base px-8 py-4 justify-center sm:justify-start">
+          Donate
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div
+        class="flex flex-wrap items-center gap-5 mt-12 pt-10 border-t border-navy-700/50 opacity-0 animate-fade-in-up"
+        style="animation-delay: 600ms; animation-fill-mode: forwards;"
+      >
+        {[
+          { icon: '🎖️', text: 'Veteran-Focused Training' },
+          { icon: '🛡️', text: 'Fee-Based Fiduciary Model' },
+          { icon: '🤝', text: 'Nonprofit Mission' },
+          { icon: '📋', text: 'Structured LQFA Pathway' },
+        ].map(badge => (
+          <div class="flex items-center gap-2">
+            <span class="text-base" aria-hidden="true">{badge.icon}</span>
+            <span class="text-xs font-medium text-navy-300">{badge.text}</span>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-40" aria-hidden="true">
+    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>

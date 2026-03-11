@@ -1,0 +1,110 @@
+---
+const navItems = [
+  { label: 'Veterans Training',  href: '/veterans-training' },
+  { label: 'LQFM Approach',      href: '/three-pillars-lqfm' },
+  { label: 'Training Pathway',   href: '/lqfa-pathway' },
+  { label: 'Workshops',          href: '/workshops' },
+  { label: 'About',              href: '/about' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-navy-100 shadow-[0_1px_12px_rgba(16,42,67,0.06)]"
+  role="banner"
+>
+  <div class="container-site">
+    <div class="flex items-center justify-between h-16 md:h-18">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group" aria-label="Cygnet Institute – Home">
+        <div class="w-9 h-9 bg-navy-900 rounded-lg flex items-center justify-center group-hover:bg-gold-500 transition-colors duration-300">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M11 3C7.13 3 4 6.13 4 10c0 2.38 1.19 4.47 3 5.74V17h8v-1.26C16.81 14.47 18 12.38 18 10c0-3.87-3.13-7-7-7z" fill="white" opacity="0.9"/>
+            <rect x="8" y="17" width="6" height="2" rx="1" fill="white" opacity="0.7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-navy-900 text-sm leading-tight group-hover:text-gold-600 transition-colors">Cygnet Institute</div>
+          <div class="text-xs text-navy-400 leading-tight hidden sm:block">of Personal Financial Literacy</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        {navItems.map(item => (
+          <a
+            href={item.href}
+            class:list={[
+              'px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200',
+              currentPath === item.href
+                ? 'text-gold-600 bg-gold-50'
+                : 'text-navy-700 hover:text-navy-900 hover:bg-navy-50'
+            ]}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA Buttons -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="/donate" class="btn-donate text-xs py-2 px-4">Donate</a>
+        <a href="/veterans-training#apply" class="btn-primary text-xs py-2 px-4">Apply for Training</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden p-2 rounded-md text-navy-700 hover:bg-navy-50 transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-navy-100 bg-white" role="navigation" aria-label="Mobile navigation">
+    <div class="container-site py-4 flex flex-col gap-1">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class:list={[
+            'px-4 py-3 text-sm font-medium rounded-md transition-colors',
+            currentPath === item.href
+              ? 'text-gold-600 bg-gold-50'
+              : 'text-navy-700 hover:bg-navy-50'
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="flex flex-col gap-2 pt-3 mt-2 border-t border-navy-100">
+        <a href="/donate"                  class="btn-donate text-center text-sm">Donate</a>
+        <a href="/veterans-training#apply" class="btn-primary text-center text-sm justify-center">Apply for Training</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn    = document.getElementById('mobile-menu-btn')!;
+  const menu   = document.getElementById('mobile-menu')!;
+  const open   = document.getElementById('icon-open')!;
+  const close  = document.getElementById('icon-close')!;
+
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    menu.classList.toggle('hidden');
+    open.classList.toggle('hidden');
+    close.classList.toggle('hidden');
+  });
+</script>

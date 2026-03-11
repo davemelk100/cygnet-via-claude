@@ -1,0 +1,65 @@
+---
+// TrainingPathway.astro
+---
+
+<section class="section-padding bg-navy-950 relative overflow-hidden" aria-labelledby="pathway-heading">
+
+  <!-- Decorative -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full -translate-y-1/2 translate-x-1/2" aria-hidden="true"></div>
+
+  <div class="container-site relative">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left Content -->
+      <div>
+        <span class="section-label text-gold-400">For Veterans</span>
+        <h2 id="pathway-heading" class="section-heading text-white mb-6">
+          Training built for veterans transitioning to civilian financial advisory careers
+        </h2>
+        <p class="text-navy-200 leading-relaxed mb-8">
+          Military service develops discipline, leadership, and the ability to operate under pressure —
+          all foundational qualities of an exceptional financial advisor. Our training translates your
+          experience into a civilian career path built on the LQFM approach.
+        </p>
+        <p class="text-navy-300 leading-relaxed mb-10">
+          The LQFA training pathway gives you the knowledge, structure, and credentials to serve
+          clients as a fee-based, fiduciary financial advisor — with no commission conflicts.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/veterans-training" class="btn-primary">
+            Learn About Veterans Training
+          </a>
+          <a href="/lqfa-pathway" class="btn-outline-white">
+            View Training Pathway
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Steps -->
+      <div class="flex flex-col gap-4" data-reveal>
+        {[
+          { step: '1', title: 'Apply',       desc: 'Complete a short training application to begin the enrollment process.' },
+          { step: '2', title: 'Learn LQFM',  desc: 'Gain deep knowledge of the three pillars of Lifestyle Quality Financial Management.' },
+          { step: '3', title: 'LQFA Training', desc: 'Develop advisory skills, financial planning methodology, and client service practice.' },
+          { step: '4', title: 'Lead Workshops', desc: 'Teach financial literacy workshops in your community as part of the nonprofit mission.' },
+          { step: '5', title: 'Launch Career', desc: 'Begin your career as a fee-based, fiduciary financial advisor.' },
+        ].map((item, idx) => (
+          <div
+            class="flex items-start gap-5 p-5 rounded-xl bg-navy-800/50 border border-navy-700 hover:border-gold-500/40 transition-colors group opacity-0 animate-fade-in-up"
+            style={`animation-delay: ${idx * 100}ms; animation-fill-mode: forwards;`}
+          >
+            <div class="w-9 h-9 rounded-full bg-gold-500 flex items-center justify-center shrink-0 text-navy-950 text-sm font-bold">
+              {item.step}
+            </div>
+            <div>
+              <div class="font-semibold text-white text-sm mb-1 group-hover:text-gold-300 transition-colors">{item.title}</div>
+              <div class="text-xs text-navy-400 leading-relaxed">{item.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const faqs = [
+  { question: 'What are the 3 pillars of LQFM?',                    answer: 'The three pillars of LQFM are: (1) the Integrated Approach — coordinating all financial domains; (2) the Cash Flow Thread — using cash flow as the unifying element across all planning decisions; and (3) the Transparent Plan — delivering a clear Retirement Cash Flow Report showing all assumptions and projections.' },
+  { question: 'What makes LQFM different from traditional financial planning?', answer: 'Traditional financial planning often addresses retirement, investments, insurance, and taxes in isolation. LQFM integrates all domains around a central cash flow model, ensuring decisions in one area are coordinated with all others — and delivers complete transparency about how the plan works.' },
+  { question: 'Why is cash flow central to financial planning?',     answer: 'Cash flow drives every financial outcome. It determines how much can be saved, invested, and spent — and how those patterns shift across life stages. By centering the LQFM plan on cash flow, advisors ensure every recommendation connects to the client\'s real financial capacity and goals.' },
+  { question: 'What is a transparent financial plan?',              answer: 'A transparent financial plan, as defined by LQFM, includes a Retirement Cash Flow Report that shows clients exactly what assumptions are being made, what projections look like under different scenarios, and what the plan recommends — and why.' },
+  { question: 'What does LQFM stand for?',                         answer: 'LQFM stands for Lifestyle Quality Financial Management. It is a comprehensive financial planning approach developed by Cygnet Institute focused on cash flow coordination, fiduciary advice, and complete client transparency.' },
+];
+
+const schema = [
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: 'https://cygnetinstitute.org/' },
+    { name: 'Three Pillars of LQFM', url: 'https://cygnetinstitute.org/three-pillars-lqfm' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="The Three Pillars of LQFM"
+  description="Discover the three pillars of Lifestyle Quality Financial Management (LQFM): integrated approach, cash flow thread, and transparent plan. Cygnet Institute's fiduciary financial planning framework."
+  schema={schema}
+>
+
+  <!-- Hero -->
+  <section class="bg-navy-950 py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-texture opacity-20" aria-hidden="true"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <nav class="text-xs text-navy-400 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-gold-400 transition-colors">Home</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-navy-300">Three Pillars of LQFM</span>
+      </nav>
+      <div class="max-w-3xl">
+        <span class="section-label text-gold-400">LQFM Framework</span>
+        <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 text-balance">
+          The Three Pillars of Lifestyle Quality Financial Management
+        </h1>
+        <p class="text-lg text-navy-200 leading-relaxed">
+          LQFM provides a comprehensive, cash-flow-centered approach to financial planning
+          that integrates every domain of a client's financial life with complete transparency.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick answer (AEO) -->
+  <section class="bg-gold-50 border-y border-gold-200 py-8" aria-label="Quick answer">
+    <div class="container-narrow">
+      <h2 class="font-display text-xl font-semibold text-navy-900 mb-3">What are the 3 pillars of LQFM?</h2>
+      <p class="text-navy-700 leading-relaxed">
+        The three pillars of Lifestyle Quality Financial Management (LQFM) are:
+        (1) the <strong>Integrated Approach</strong> — coordinating retirement, investments, insurance, taxes, and estate planning;
+        (2) the <strong>Cash Flow Thread</strong> — cash flow as the unifying element connecting all financial decisions; and
+        (3) the <strong>Transparent Plan</strong> — a Retirement Cash Flow Report showing clients exactly how their plan works.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pillar 1 -->
+  <section id="integrated" class="section-padding bg-white" aria-labelledby="pillar1-heading">
+    <div class="container-site">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <div class="text-5xl font-display font-bold text-navy-100 mb-2 select-none" aria-hidden="true">01</div>
+          <span class="section-label">Pillar One</span>
+          <h2 id="pillar1-heading" class="section-heading mb-5">Integrated Approach</h2>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            Most financial planning delivers advice in silos: a retirement planner here, an insurance agent there,
+            a tax professional elsewhere. These professionals rarely coordinate with each other.
+          </p>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            The LQFM integrated approach treats financial planning as a unified discipline.
+            Retirement planning, investment management, insurance coverage, tax strategy, and estate planning
+            are all addressed as an interconnected system — not independent specialties.
+          </p>
+          <p class="text-navy-700 leading-relaxed">
+            This integration ensures that a decision in one domain doesn't inadvertently harm outcomes in another.
+            Every recommendation is considered in the context of the full financial picture.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {[
+            { domain: 'Retirement Planning',  icon: '🏡' },
+            { domain: 'Investment Management', icon: '📈' },
+            { domain: 'Insurance Coverage',   icon: '🛡️' },
+            { domain: 'Tax Strategy',         icon: '📋' },
+            { domain: 'Estate Planning',      icon: '⚖️' },
+            { domain: 'Cash Flow Modeling',   icon: '💰' },
+          ].map(d => (
+            <div class="bg-navy-50 border border-navy-200 rounded-xl p-5 text-center">
+              <div class="text-2xl mb-2" aria-hidden="true">{d.icon}</div>
+              <div class="text-xs font-medium text-navy-700">{d.domain}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 2 -->
+  <section id="cash-flow" class="section-padding bg-navy-950 relative overflow-hidden" aria-labelledby="pillar2-heading">
+    <div class="absolute inset-0 bg-texture opacity-10" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="order-last lg:order-first">
+          <div class="bg-navy-800/60 border border-navy-700 rounded-2xl p-8 text-center">
+            <div class="font-display text-3xl font-bold text-white mb-3">Cash Flow</div>
+            <div class="text-gold-400 text-sm font-medium mb-6">The Unifying Thread</div>
+            <div class="space-y-3">
+              {['Income Accumulation → Savings → Investment → Retirement Income → Legacy'].join('').split('→').map((item, idx, arr) => (
+                <>
+                  <div class="bg-gold-500/10 border border-gold-500/20 rounded-lg py-3 px-4 text-sm text-gold-200">{item.trim()}</div>
+                  {idx < arr.length - 1 && (
+                    <div class="text-gold-500 text-lg select-none" aria-hidden="true">↓</div>
+                  )}
+                </>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="text-5xl font-display font-bold text-navy-800 mb-2 select-none" aria-hidden="true">02</div>
+          <span class="section-label text-gold-400">Pillar Two</span>
+          <h2 id="pillar2-heading" class="section-heading text-white mb-5">Cash Flow Thread</h2>
+          <p class="text-navy-200 leading-relaxed mb-5">
+            Cash flow is the foundation of every financial plan. It determines how much a client can save,
+            invest, insure, and ultimately distribute in retirement. Yet most financial plans treat cash flow
+            as a secondary consideration rather than the central model.
+          </p>
+          <p class="text-navy-200 leading-relaxed mb-5">
+            In LQFM, cash flow is the unifying thread. Every financial decision — from savings rates to
+            insurance premiums to withdrawal strategies — is analyzed in terms of its cash flow implications
+            across the client's entire financial lifecycle.
+          </p>
+          <p class="text-navy-300 leading-relaxed">
+            This ensures that recommendations are grounded in financial reality, not theoretical optima
+            that ignore the client's actual capacity and constraints.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 3 -->
+  <section id="transparent" class="section-padding bg-white" aria-labelledby="pillar3-heading">
+    <div class="container-site">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <div class="text-5xl font-display font-bold text-navy-100 mb-2 select-none" aria-hidden="true">03</div>
+          <span class="section-label">Pillar Three</span>
+          <h2 id="pillar3-heading" class="section-heading mb-5">Transparent Plan</h2>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            Financial plans too often function as black boxes: advisors deliver recommendations without
+            explaining the assumptions, projections, or reasoning behind them. Clients follow advice
+            without truly understanding their own financial situation.
+          </p>
+          <p class="text-navy-700 leading-relaxed mb-5">
+            The LQFM transparent plan requirement changes this. Every client receives a
+            <strong>Retirement Cash Flow Report</strong> — a comprehensive document showing:
+          </p>
+          <ul class="space-y-2 mb-5" role="list">
+            {[
+              'All planning assumptions (inflation rate, return projections, life expectancy)',
+              'Cash flow modeling across all life stages',
+              'Projected retirement income and spending capability',
+              'Sensitivity analysis under different scenarios',
+              'Clear explanations of every recommendation',
+            ].map(item => (
+              <li class="flex items-start gap-3 text-sm text-navy-700">
+                <svg class="w-4 h-4 text-gold-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p class="text-navy-600 leading-relaxed">
+            Transparency builds trust and ensures clients remain active, informed participants in their own financial planning.
+          </p>
+        </div>
+        <div class="bg-sage-50 border border-sage-200 rounded-2xl p-8">
+          <div class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-4">Retirement Cash Flow Report</div>
+          <div class="space-y-3">
+            {[
+              { section: 'Planning Assumptions',     color: 'bg-sage-100' },
+              { section: 'Accumulation Phase Model', color: 'bg-navy-100' },
+              { section: 'Retirement Income Phase',  color: 'bg-gold-100' },
+              { section: 'Scenario Analysis',        color: 'bg-sage-100' },
+              { section: 'Recommendations',          color: 'bg-navy-100' },
+            ].map(row => (
+              <div class={`${row.color} rounded-lg px-5 py-3 text-sm font-medium text-navy-800`}>
+                {row.section}
+              </div>
+            ))}
+          </div>
+          <p class="text-xs text-sage-700 mt-5 italic">
+            Every LQFM client receives this report — no black boxes, no hidden assumptions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training CTA -->
+  <section class="section-padding bg-gold-500" aria-label="Training call to action">
+    <div class="container-site text-center">
+      <h2 class="font-display text-3xl font-bold text-navy-950 mb-4">Learn to deliver the LQFM approach</h2>
+      <p class="text-navy-800 max-w-xl mx-auto mb-8">
+        The LQFA training pathway prepares financial advisors — with a focus on veterans — to deliver
+        LQFM-based financial planning with integrity and transparency.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/lqfa-pathway" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-navy-900 text-white font-semibold rounded-md hover:bg-navy-800 transition-colors">
+          View the LQFA Training Pathway
+        </a>
+        <a href="/veterans-training#apply" class="btn-secondary">Apply for Training</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding bg-navy-50" aria-labelledby="faq-lqfm-heading">
+    <div class="container-site">
+      <h2 id="faq-lqfm-heading" class="section-heading text-center mb-10">LQFM Questions & Answers</h2>
+      <div class="max-w-2xl mx-auto space-y-3" itemscope itemtype="https://schema.org/FAQPage">
+        {faqs.map(faq => (
+          <details class="group border border-navy-200 rounded-xl overflow-hidden bg-white" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-medium text-navy-900 text-sm hover:bg-navy-50 transition-colors list-none" itemprop="name">
+              {faq.question}
+              <svg class="w-4 h-4 shrink-0 text-navy-400 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <div class="px-6 pb-5 text-sm text-navy-600 leading-relaxed border-t border-navy-100" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div class="pt-3" itemprop="text">{faq.answer}</div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

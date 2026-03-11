@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+const schema = breadcrumbSchema([
+  { name: 'Home', url: 'https://cygnetinstitute.org/' },
+  { name: 'Donate', url: 'https://cygnetinstitute.org/donate' },
+]);
+
+const DONATION_URL = import.meta.env.PUBLIC_DONATION_URL ?? 'https://givebutter.com/cygnetinstitute';
+---
+
+<BaseLayout
+  title="Support Financial Literacy Training"
+  description="Donate to Cygnet Institute, a 501(c)(3) nonprofit. Your gift funds veteran financial advisor training, community workshops, and financial literacy education."
+  schema={schema}
+>
+
+  <!-- Hero -->
+  <section class="bg-sage-600 py-20 relative overflow-hidden" aria-label="Donate hero">
+    <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-sage-500/30" aria-hidden="true"></div>
+    <div class="container-site relative text-center">
+      <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sage-200 mb-4">501(c)(3) Nonprofit</span>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-5 text-balance">
+        Support Financial Literacy Training for Veterans
+      </h1>
+      <p class="text-sage-100 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+        Your donation directly funds veteran training opportunities, community financial literacy workshops,
+        and educational access for underserved communities. All gifts are tax-deductible.
+      </p>
+      <a
+        href={DONATION_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-10 py-4 bg-white text-sage-700 font-bold text-lg rounded-md hover:bg-sage-50 transition-colors shadow-lg"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+        Donate Now
+      </a>
+      <p class="text-xs text-sage-300 mt-4">EIN: 00-0000000 · 501(c)(3) · Tax-deductible</p>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="section-padding bg-white" aria-labelledby="impact-heading">
+    <div class="container-site">
+      <div class="text-center mb-14">
+        <span class="section-label">Where Your Gift Goes</span>
+        <h2 id="impact-heading" class="section-heading mb-4">How donations support the mission</h2>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        {[
+          {
+            icon: '🎖️',
+            title: 'Veteran Training Scholarships',
+            desc: 'Fund full or partial scholarships for veterans enrolling in the LQFA financial advisor training pathway.',
+          },
+          {
+            icon: '🏫',
+            title: 'Community Workshops',
+            desc: 'Support free financial literacy workshops delivered to underserved communities across the country.',
+          },
+          {
+            icon: '📚',
+            title: 'Curriculum Development',
+            desc: 'Enable ongoing development and improvement of LQFM training materials and educational resources.',
+          },
+        ].map(item => (
+          <div class="card-hover p-8 text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">{item.icon}</div>
+            <h3 class="font-display text-lg font-semibold text-navy-900 mb-3">{item.title}</h3>
+            <p class="text-sm text-navy-600 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Nonprofit transparency -->
+  <section class="section-padding bg-navy-50" aria-labelledby="transparency-heading">
+    <div class="container-narrow text-center">
+      <h2 id="transparency-heading" class="section-heading mb-5">Nonprofit Transparency</h2>
+      <p class="text-navy-600 leading-relaxed mb-8">
+        Cygnet Institute is committed to complete transparency about how donations are used.
+        As a 501(c)(3) educational nonprofit, we file annual Form 990 reports publicly.
+      </p>
+      <div class="card p-8">
+        <dl class="grid sm:grid-cols-3 gap-6 text-center">
+          {[
+            { label: 'Tax Status',     value: '501(c)(3)' },
+            { label: 'EIN',            value: '00-0000000' },
+            { label: 'Deductibility',  value: 'Tax-deductible' },
+          ].map(item => (
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-widest text-navy-400 mb-1">{item.label}</dt>
+              <dd class="font-display text-xl font-bold text-navy-900">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <a href={DONATION_URL} target="_blank" rel="noopener noreferrer" class="btn-donate mt-8 text-base px-10 py-4">
+        Make a Tax-Deductible Gift
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

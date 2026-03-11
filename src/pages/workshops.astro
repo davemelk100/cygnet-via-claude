@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+// In production, fetch from Supabase:
+// const { data: workshops } = await supabase.from('workshops').select('*').eq('published', true).order('date', { ascending: true });
+const workshops = [
+  { title: 'Introduction to Personal Financial Planning', description: 'A foundational workshop covering the basics of budgeting, cash flow management, and financial goal setting.', location: 'Online / Virtual', date: null, signup_url: '/contact' },
+  { title: 'Retirement Planning Fundamentals',            description: 'Understanding retirement accounts, Social Security basics, and building a retirement income strategy.', location: 'Online / Virtual', date: null, signup_url: '/contact' },
+  { title: 'Cash Flow and the 3 Pillars of LQFM',        description: 'An introduction to the LQFM approach: how cash flow connects every financial decision across your life.', location: 'Online / Virtual', date: null, signup_url: '/contact' },
+];
+
+const schema = breadcrumbSchema([
+  { name: 'Home', url: 'https://cygnetinstitute.org/' },
+  { name: 'Workshops', url: 'https://cygnetinstitute.org/workshops' },
+]);
+---
+
+<BaseLayout
+  title="Financial Literacy Workshops"
+  description="Free and accessible financial literacy workshops from Cygnet Institute. Topics include personal financial planning, retirement basics, and the LQFM approach."
+  schema={schema}
+>
+
+  <section class="bg-navy-950 py-20 relative overflow-hidden">
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <span class="section-label text-gold-400">Community Education</span>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white leading-tight mb-5 text-balance">
+        Financial Literacy Workshops
+      </h1>
+      <p class="text-lg text-navy-200 leading-relaxed max-w-2xl">
+        Cygnet Institute delivers community financial literacy workshops covering personal financial planning,
+        retirement basics, and the LQFM approach — free and accessible to all.
+      </p>
+    </div>
+  </section>
+
+  <!-- Workshop catalog -->
+  <section class="section-padding bg-white" aria-labelledby="workshops-heading">
+    <div class="container-site">
+      <h2 id="workshops-heading" class="section-heading mb-10">Workshop Catalog</h2>
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        {workshops.map(w => (
+          <article class="card-hover p-7 flex flex-col">
+            <div class="font-display font-semibold text-navy-900 text-lg mb-3">{w.title}</div>
+            <p class="text-sm text-navy-600 leading-relaxed flex-1 mb-5">{w.description}</p>
+            <div class="flex items-center gap-2 mb-5 text-xs text-navy-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              {w.location}
+            </div>
+            <a href={w.signup_url ?? '/contact'} class="btn-secondary text-sm py-2.5 justify-center">
+              Register / Inquire
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <!-- Sign up form -->
+      <div class="bg-navy-50 border border-navy-200 rounded-2xl p-8 md:p-10 max-w-2xl mx-auto" id="signup">
+        <h2 class="font-display text-2xl font-semibold text-navy-900 mb-2">Request Workshop Access</h2>
+        <p class="text-sm text-navy-600 mb-7">
+          Fill out the form below to be notified of upcoming workshops or to inquire about hosting one.
+        </p>
+        <form id="workshop-form" novalidate aria-label="Workshop sign-up form">
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="ws-name" class="label">Name *</label>
+              <input id="ws-name" name="name" type="text" class="input" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="ws-email" class="label">Email *</label>
+              <input id="ws-email" name="email" type="email" class="input" required placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="ws-workshop" class="label">Workshop Interest</label>
+            <select id="ws-workshop" name="workshop" class="input">
+              <option value="">Select a workshop</option>
+              {workshops.map(w => <option value={w.title}>{w.title}</option>)}
+              <option value="any">Any / Notify me of all</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary px-8 py-3">Sign Up</button>
+          <div id="ws-status" role="status" aria-live="polite" class="hidden mt-4 p-4 rounded-lg text-sm"></div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('workshop-form') as HTMLFormElement;
+  const msg  = document.getElementById('ws-status')!;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    try {
+      const res = await fetch('/api/forms/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (res.ok) {
+        form.reset();
+        msg.className = 'mt-4 p-4 rounded-lg bg-sage-50 text-sage-800 border border-sage-200 text-sm';
+        msg.textContent = '✓ You\'re signed up! We\'ll be in touch about upcoming workshops.';
+      } else throw new Error();
+    } catch {
+      msg.className = 'mt-4 p-4 rounded-lg bg-red-50 text-red-800 border border-red-200 text-sm';
+      msg.textContent = 'Something went wrong. Please email info@cygnetinstitute.org.';
+    }
+
+    msg.classList.remove('hidden');
+    btn.disabled = false;
+    btn.textContent = 'Sign Up';
+  });
+</script>

@@ -1,0 +1,33 @@
+---
+// MissionBanner.astro
+---
+
+<section class="bg-gold-500 py-12" aria-label="Mission statement">
+  <div class="container-site">
+    <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+      {[
+        {
+          stat: '501(c)(3)',
+          label: 'Tax-Exempt Nonprofit',
+          desc:  'All donations support financial education access.',
+        },
+        {
+          stat: 'LQFM',
+          label: 'Proprietary Training Approach',
+          desc:  'Cash flow-centered, fiduciary, and fully transparent.',
+        },
+        {
+          stat: 'Veterans',
+          label: 'Primary Focus',
+          desc:  'Supporting the military-to-civilian career transition.',
+        },
+      ].map(item => (
+        <div class="flex flex-col items-center md:items-start gap-1">
+          <div class="font-display text-3xl font-bold text-navy-950">{item.stat}</div>
+          <div class="text-sm font-semibold text-navy-800">{item.label}</div>
+          <div class="text-sm text-navy-700">{item.desc}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

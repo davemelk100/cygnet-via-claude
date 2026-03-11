@@ -1,0 +1,78 @@
+---
+// ThreePillarsSummary.astro
+---
+
+<section class="section-padding bg-white" aria-labelledby="pillars-heading">
+  <div class="container-site">
+
+    <div class="text-center mb-14">
+      <span class="section-label">The LQFM Approach</span>
+      <h2 id="pillars-heading" class="section-heading mb-4">
+        Three Pillars of Lifestyle Quality<br class="hidden md:block" /> Financial Management
+      </h2>
+      <p class="section-subheading mx-auto">
+        LQFM is a comprehensive approach to financial planning that coordinates every domain of a client's
+        financial life — centered on cash flow and built on complete transparency.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6" data-reveal>
+      {[
+        {
+          number: '01',
+          title: 'Integrated Approach',
+          description: 'Financial planning that coordinates retirement, investments, insurance, taxes, and estate planning into one cohesive strategy — not siloed advice.',
+          href: '/three-pillars-lqfm#integrated',
+          color: 'bg-navy-50 border-navy-200',
+          accent: 'text-navy-600',
+        },
+        {
+          number: '02',
+          title: 'Cash Flow Thread',
+          description: 'Cash flow is the unifying thread connecting all financial decisions across life stages — from wealth accumulation to retirement income planning.',
+          href: '/three-pillars-lqfm#cash-flow',
+          color: 'bg-gold-50 border-gold-200',
+          accent: 'text-gold-600',
+        },
+        {
+          number: '03',
+          title: 'Transparent Plan',
+          description: 'Every client receives a Retirement Cash Flow Report showing assumptions, projections, and outcomes — no black boxes, no hidden commissions.',
+          href: '/three-pillars-lqfm#transparent',
+          color: 'bg-sage-50 border-sage-200',
+          accent: 'text-sage-600',
+        },
+      ].map((pillar, idx) => (
+        <a
+          href={pillar.href}
+          class={`group card-hover p-8 border ${pillar.color} opacity-0 animate-fade-in-up`}
+          style={`animation-delay: ${idx * 120}ms; animation-fill-mode: forwards;`}
+          aria-label={`Learn about Pillar ${pillar.number}: ${pillar.title}`}
+        >
+          <div class={`font-display text-4xl font-bold ${pillar.accent} mb-4 opacity-30 group-hover:opacity-60 transition-opacity`}>
+            {pillar.number}
+          </div>
+          <h3 class="font-display text-xl font-semibold text-navy-900 mb-3 group-hover:text-gold-600 transition-colors">
+            {pillar.title}
+          </h3>
+          <p class="text-sm text-navy-600 leading-relaxed">
+            {pillar.description}
+          </p>
+          <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold text-navy-400 group-hover:text-gold-600 transition-colors">
+            Learn more
+            <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="/three-pillars-lqfm" class="btn-secondary">
+        Explore the Full LQFM Approach
+      </a>
+    </div>
+
+  </div>
+</section>

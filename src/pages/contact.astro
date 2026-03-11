@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+const schema = breadcrumbSchema([
+  { name: 'Home', url: 'https://cygnetinstitute.org/' },
+  { name: 'Contact', url: 'https://cygnetinstitute.org/contact' },
+]);
+---
+
+<BaseLayout
+  title="Contact Cygnet Institute"
+  description="Contact Cygnet Institute with questions about veteran financial advisor training, LQFM workshops, donations, or our nonprofit programs."
+  schema={schema}
+>
+
+  <section class="bg-navy-950 py-16 md:py-20 relative overflow-hidden" aria-label="Contact hero">
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <span class="section-label text-gold-400">Get in Touch</span>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
+        Contact Cygnet Institute
+      </h1>
+      <p class="text-navy-200 text-lg max-w-xl">
+        Questions about training, workshops, donations, or partnerships — we'd love to hear from you.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white" aria-label="Contact form and info">
+    <div class="container-site">
+      <div class="grid lg:grid-cols-3 gap-12">
+
+        <!-- Contact Info -->
+        <div>
+          <h2 class="font-display text-2xl font-semibold text-navy-900 mb-6">Contact Information</h2>
+          <div class="space-y-5 mb-8">
+            <div class="flex items-start gap-4">
+              <div class="w-9 h-9 bg-gold-100 rounded-lg flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold uppercase text-navy-400 tracking-wide mb-1">Email</div>
+                <a href="mailto:info@cygnetinstitute.org" class="text-sm text-navy-700 hover:text-gold-600 transition-colors">info@cygnetinstitute.org</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-navy-50 border border-navy-200 rounded-xl p-5">
+            <div class="text-sm font-semibold text-navy-800 mb-2">Quick Links</div>
+            <ul class="space-y-2" role="list">
+              {[
+                { label: 'Apply for Training',  href: '/veterans-training#apply' },
+                { label: 'LQFM Overview',       href: '/three-pillars-lqfm' },
+                { label: 'LQFA Pathway',        href: '/lqfa-pathway' },
+                { label: 'Donate',              href: '/donate' },
+                { label: 'Workshops',           href: '/workshops' },
+              ].map(link => (
+                <li>
+                  <a href={link.href} class="text-sm text-gold-600 hover:text-gold-700 transition-colors">→ {link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="lg:col-span-2">
+          <h2 class="font-display text-2xl font-semibold text-navy-900 mb-6">Send a Message</h2>
+          <form id="contact-form" novalidate class="space-y-5" aria-label="Contact form">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="c-name" class="label">Full Name *</label>
+                <input id="c-name" name="name" type="text" class="input" required placeholder="Your name" autocomplete="name" />
+              </div>
+              <div>
+                <label for="c-email" class="label">Email Address *</label>
+                <input id="c-email" name="email" type="email" class="input" required placeholder="your@email.com" autocomplete="email" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="c-phone" class="label">Phone (optional)</label>
+                <input id="c-phone" name="phone" type="tel" class="input" placeholder="(555) 000-0000" autocomplete="tel" />
+              </div>
+              <div>
+                <label for="c-topic" class="label">Topic</label>
+                <select id="c-topic" name="topic" class="input">
+                  <option value="">Select topic</option>
+                  <option value="training">Veteran Training</option>
+                  <option value="workshops">Workshops</option>
+                  <option value="donation">Donation / Partnership</option>
+                  <option value="lqfm">LQFM / LQFA Questions</option>
+                  <option value="media">Media / Press</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="c-message" class="label">Message *</label>
+              <textarea id="c-message" name="message" class="input min-h-[140px] resize-y" required placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary px-8 py-3.5">
+              Send Message
+            </button>
+            <div id="c-message-status" role="status" aria-live="polite" class="hidden text-sm p-4 rounded-lg mt-2"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const msg  = document.getElementById('c-message-status')!;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    try {
+      const res = await fetch('/api/forms/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (res.ok) {
+        form.reset();
+        msg.className = 'text-sm p-4 rounded-lg mt-2 bg-sage-50 text-sage-800 border border-sage-200';
+        msg.textContent = '✓ Message received. We'll respond within 2 business days.';
+      } else throw new Error();
+    } catch {
+      msg.className = 'text-sm p-4 rounded-lg mt-2 bg-red-50 text-red-800 border border-red-200';
+      msg.textContent = 'Something went wrong. Please email info@cygnetinstitute.org directly.';
+    }
+
+    msg.classList.remove('hidden');
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+  });
+</script>

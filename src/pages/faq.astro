@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const faqs = [
+  // Organization
+  { category: 'About Cygnet Institute', question: 'What is Cygnet Institute?',               answer: 'Cygnet Institute of Personal Financial Literacy is a 501(c)(3) nonprofit organization providing financial literacy training, financial advisor training, and career transition education — with a primary focus on military veterans.' },
+  { category: 'About Cygnet Institute', question: 'Is Cygnet Institute a nonprofit?',         answer: 'Yes. Cygnet Institute is a 501(c)(3) tax-exempt nonprofit. All donations are tax-deductible to the extent permitted by law.' },
+  { category: 'About Cygnet Institute', question: 'How do donations support the mission?',    answer: 'Donations fund veteran training scholarships, community financial literacy workshops, and curriculum development. Cygnet Institute publishes annual Form 990 reports for full transparency.' },
+  // LQFM
+  { category: 'LQFM & LQFA', question: 'What is LQFM?',                                       answer: 'LQFM stands for Lifestyle Quality Financial Management. It is a comprehensive, cash-flow-centered approach to financial planning built on three integrated pillars: coordination of all financial domains, cash flow as the unifying thread, and complete transparency for the client.' },
+  { category: 'LQFM & LQFA', question: 'What is LQFA?',                                       answer: 'LQFA stands for Lifestyle Quality Financial Advisor. It refers to a financial advisor trained in the LQFM approach who operates under a fee-based, fiduciary model — placing client interests first with no commission conflicts.' },
+  { category: 'LQFM & LQFA', question: 'What are the 3 pillars of LQFM?',                    answer: 'The three pillars are: (1) Integrated Approach — coordinating retirement, investments, insurance, taxes, and estate planning; (2) Cash Flow Thread — cash flow as the central model; (3) Transparent Plan — a Retirement Cash Flow Report showing all assumptions and projections.' },
+  { category: 'LQFM & LQFA', question: 'What makes LQFM different from traditional planning?', answer: 'LQFM integrates all financial domains around a central cash flow model rather than addressing them in silos, and provides clients with complete transparency about how their plan works through a Retirement Cash Flow Report.' },
+  // Training
+  { category: 'Training & Veterans', question: 'Who is the training for?',                    answer: 'Our training is designed primarily for military veterans transitioning to civilian careers. We welcome all individuals interested in fee-based, fiduciary financial advisory careers who align with our nonprofit mission.' },
+  { category: 'Training & Veterans', question: 'How do veterans transition into this career?', answer: 'Veterans apply to the LQFA training pathway, learn the LQFM approach and fiduciary planning methodology, deliver community workshops as part of the nonprofit mission, and launch careers as fee-based financial advisors.' },
+  { category: 'Training & Veterans', question: 'What is the fee-based fiduciary model?',       answer: 'In a fee-based fiduciary model, advisors charge clients directly for advice rather than earning commissions from product sales. This eliminates conflicts of interest and ensures all advice prioritizes client outcomes.' },
+  { category: 'Training & Veterans', question: 'Is prior financial experience required?',     answer: 'No prior financial advisory experience is required. The LQFA training pathway is designed to develop advisory skills from the ground up using the LQFM framework.' },
+];
+
+const categories = [...new Set(faqs.map(f => f.category))];
+
+const schema = [
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: 'https://cygnetinstitute.org/' },
+    { name: 'FAQ', url: 'https://cygnetinstitute.org/faq' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers to common questions about Cygnet Institute, the LQFM approach, LQFA training, veteran financial advisor training, and nonprofit financial education."
+  schema={schema}
+>
+
+  <section class="bg-navy-950 py-16 md:py-20 relative overflow-hidden" aria-label="FAQ hero">
+    <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold-500 to-transparent" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <span class="section-label text-gold-400">Help Center</span>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 text-balance">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-navy-200 text-lg max-w-2xl">
+        Answers to common questions about Cygnet Institute, the LQFM approach, and our veteran training programs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding bg-white" aria-label="FAQ content">
+    <div class="container-site">
+      <div class="max-w-3xl mx-auto">
+        {categories.map(category => (
+          <div class="mb-12">
+            <h2 class="font-display text-2xl font-semibold text-navy-900 mb-6 pb-3 border-b border-navy-200">
+              {category}
+            </h2>
+            <div class="space-y-3" itemscope itemtype="https://schema.org/FAQPage">
+              {faqs.filter(f => f.category === category).map(faq => (
+                <details class="group border border-navy-200 rounded-xl overflow-hidden" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer font-medium text-navy-900 text-sm hover:bg-navy-50 transition-colors list-none" itemprop="name">
+                    {faq.question}
+                    <svg class="w-4 h-4 shrink-0 text-navy-400 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </summary>
+                  <div class="px-6 pb-5 text-sm text-navy-600 leading-relaxed border-t border-navy-100" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div class="pt-3" itemprop="text">{faq.answer}</div>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <!-- Still have questions CTA -->
+        <div class="bg-navy-50 border border-navy-200 rounded-2xl p-8 text-center mt-12">
+          <h2 class="font-display text-2xl font-semibold text-navy-900 mb-3">Still have questions?</h2>
+          <p class="text-navy-600 mb-6 text-sm">Our team is happy to help with any questions about training, the LQFM approach, or our nonprofit programs.</p>
+          <a href="/contact" class="btn-primary px-8">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

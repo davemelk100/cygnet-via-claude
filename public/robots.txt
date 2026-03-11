@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Disallow admin/API paths
+Disallow: /api/
+Disallow: /_astro/
+
+Sitemap: https://cygnetinstitute.org/sitemap-index.xml

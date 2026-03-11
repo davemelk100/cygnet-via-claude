@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" noindex={true}>
+  <section class="section-padding bg-white text-center min-h-[60vh] flex items-center">
+    <div class="container-narrow mx-auto">
+      <div class="font-display text-8xl font-bold text-navy-100 mb-4 select-none" aria-hidden="true">404</div>
+      <h1 class="section-heading mb-4">Page Not Found</h1>
+      <p class="section-subheading mx-auto mb-8">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/" class="btn-primary px-8">Back to Home</a>
+        <a href="/contact" class="btn-secondary px-8">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

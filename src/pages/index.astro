@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { faqSchema, breadcrumbSchema } from '../lib/seo';
+import HeroSection         from '../components/sections/HeroSection.astro';
+import MissionBanner       from '../components/sections/MissionBanner.astro';
+import ThreePillarsSummary from '../components/sections/ThreePillarsSummary.astro';
+import TrainingPathway     from '../components/sections/TrainingPathway.astro';
+import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
+import FAQPreview          from '../components/sections/FAQPreview.astro';
+import DonateCTA           from '../components/sections/DonateCTA.astro';
+
+const faqs = [
+  { question: 'What is Cygnet Institute?',               answer: 'Cygnet Institute of Personal Financial Literacy is a 501(c)(3) nonprofit that provides financial literacy training, financial advisor training, and career transition education — with a focus on military veterans.' },
+  { question: 'What is LQFM?',                           answer: 'LQFM stands for Lifestyle Quality Financial Management — a comprehensive, cash-flow-centered approach to financial planning built on three integrated pillars: coordination, cash flow, and transparency.' },
+  { question: 'Who is the training for?',                answer: 'Our training is designed primarily for military veterans transitioning to civilian careers, though we welcome all individuals interested in fee-based, fiduciary financial advisory careers.' },
+  { question: 'Is Cygnet Institute a nonprofit?',        answer: 'Yes. Cygnet Institute is a 501(c)(3) tax-exempt nonprofit organization. Donations are tax-deductible to the extent permitted by law.' },
+  { question: 'How do veterans transition into this career?', answer: 'Veterans apply to our LQFA training pathway, where they learn the LQFM process, fiduciary financial planning, and the skills needed to serve clients as a financial advisor in a non-commission, fee-based model.' },
+];
+
+const schema = [
+  faqSchema(faqs),
+  breadcrumbSchema([{ name: 'Home', url: 'https://cygnetinstitute.org/' }]),
+];
+---
+
+<BaseLayout
+  title="Veteran Financial Advisor Training"
+  description="Explore veteran-focused financial advisor training, fiduciary education, and civilian career transition through the LQFM approach at Cygnet Institute."
+  schema={schema}
+>
+  <HeroSection />
+  <MissionBanner />
+  <ThreePillarsSummary />
+  <TrainingPathway />
+  <TestimonialsSection />
+  <FAQPreview faqs={faqs} />
+  <DonateCTA />
+</BaseLayout>
